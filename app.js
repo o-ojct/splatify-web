@@ -5,7 +5,7 @@ let songs = [], currentIndex = -1, repeatOne = false, shuffle = false, playlists
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const songTitle = s => s.title || s.name || (s.file || s.filename || "Unknown song").replace(/\.[^.]+$/,"");
 const songArtist = s => s.artist || s.album_artist || "Unknown artist";
-const songFile = s => s.url || s.stream_url || s.path || (s.file || s.filename ? API_BASE + "/music/" + encodeURIComponent(s.file || s.filename) : "");
+const songFile = s => s._localUrl || s.url || s.stream_url || s.path || (s.file || s.filename ? API_BASE + "/music/" + encodeURIComponent(s.file || s.filename) : "");
 const coverUrl = s => s.artwork || s.cover || s.image || "";
 function showToast(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),2600)}
 function fmt(n){if(!Number.isFinite(n))return "0:00";return Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0")}
