@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="Splatify — your music, anywhere.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <title>Splatify</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">♫</span><span>SPLATIFY</span></a>
+      <div class="nav-label">LIBRARY</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-item" data-page="search"><span>⌕</span> Search</button>
+        <button class="nav-item" data-page="music"><span>♫</span> Your Music</button>
+        <button class="nav-item" data-page="albums"><span>▦</span> Albums</button>
+        <button class="nav-item" data-page="playlists"><span>☷</span> My Playlists</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="server-status"><i id="status-dot"></i><span id="server-status">Connecting to Splatify server…</span></div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-brand" data-page="home"><span class="brand-mark">♫</span> SPLATIFY</button>
+        <div class="top-spacer"></div>
+        <button class="icon-button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">☼</button>
+        <button class="profile-chip" data-page="settings"><span class="avatar">S</span><span>My Splatify</span></button>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-panel">
+          <div><p class="eyebrow">YOUR SOUND. YOUR SPACE.</p><h1>Good music.<br><span>Good mood.</span></h1><p class="muted">Your music follows you everywhere.</p></div>
+          <div class="welcome-orb"><span>♫</span></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently added</h2></div><button class="text-button" data-page="music">See all <span>→</span></button></div>
+        <div class="song-grid" id="home-songs"><div class="empty-state">Loading your music…</div></div>
+        <div class="section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Your collection</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-page="albums"><span class="quick-icon">▦</span><b>Albums</b><small>Browse your albums</small></button>
+          <button class="quick-card" data-page="playlists"><span class="quick-icon">☷</span><b>Playlists</b><small>Your music, your way</small></button>
+          <button class="quick-card" data-page="music"><span class="quick-icon">♫</span><b>Your Music</b><small>All your songs</small></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-search">
+        <p class="eyebrow">FIND YOUR NEXT FAVORITE</p><h1>Search</h1>
+        <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Songs, artists, albums…" autocomplete="off"></label>
+        <div class="section-heading"><h2>Results</h2></div><div class="song-list" id="search-results"><div class="empty-state">Start typing to search your library.</div></div>
+      </section>
+
+      <section class="page" id="page-music">
+        <p class="eyebrow">ALL YOUR TRACKS IN ONE PLACE</p><h1>Your Music</h1>
+        <div class="toolbar"><span class="muted" id="music-count">0 songs</span><label class="primary-button upload-button">＋ Import songs<input id="file-input" type="file" accept="audio/*" multiple hidden></label></div>
+        <div class="song-list" id="all-songs"><div class="empty-state">Loading your music…</div></div>
+      </section>
+
+      <section class="page" id="page-albums">
+        <p class="eyebrow">COLLECT YOUR FAVORITES</p><h1>Albums</h1><div class="album-grid" id="album-grid"><div class="empty-state">Albums from your library will appear here.</div></div>
+      </section>
+
+      <section class="page" id="page-playlists">
+        <p class="eyebrow">SOUNDTRACK YOUR DAY</p><h1>My Playlists</h1>
+        <div class="toolbar"><span class="muted">Your personal collections</span><button class="primary-button" id="new-playlist">＋ New playlist</button></div>
+        <div class="playlist-grid" id="playlist-grid"></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <p class="eyebrow">MAKE SPLATIFY YOURS</p><h1>Settings</h1>
+        <div class="settings-card glass"><div><b>Appearance</b><p class="muted">Switch between dark and light mode.</p></div><button class="secondary-button" id="settings-theme">Toggle theme</button></div>
+        <div class="settings-card glass"><div><b>Music server</b><p class="muted" id="api-address">https://api.splatifymusic.com</p></div><button class="secondary-button" id="refresh-library">Refresh library</button></div>
+        <div class="settings-card glass"><div><b>About Splatify</b><p class="muted">Your music, anywhere.</p></div><span class="version">WEB</span></div>
+      </section>
+    </main>
+  </div>
+
+  <section class="player glass" id="player-bar" aria-label="Music player">
+    <div class="now-playing" id="open-player">
+      <div class="cover small-cover" id="mini-cover">♫</div><div class="track-meta"><b id="mini-title">Choose a song</b><span id="mini-artist">Splatify</span></div>
+    </div>
+    <div class="player-center">
+      <div class="player-controls">
+        <button class="control-button" id="shuffle-button" title="Shuffle" aria-label="Shuffle">⤨</button>
+        <button class="control-button" id="previous-button" title="Previous" aria-label="Previous">◀|</button>
+        <button class="play-button" id="play-button" title="Play" aria-label="Play">▶</button>
+        <button class="control-button" id="next-button" title="Next" aria-label="Next">|▶</button>
+        <button class="control-button" id="repeat-button" title="Repeat current song" aria-label="Repeat current song">⟳</button>
+      </div>
+      <div class="progress-row"><span id="current-time">0:00</span><input id="seek-bar" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
+    </div>
+    <div class="player-extra"><button class="control-button" id="volume-button" title="Mute/unmute">♫</button><input id="volume-bar" type="range" min="0" max="1" step=".01" value=".85" aria-label="Volume"></div>
+  </section>
+
+  <section class="player-expanded" id="expanded-player" aria-hidden="true">
+    <button class="close-player" id="close-player" aria-label="Close player">⌄</button>
+    <div class="expanded-art" id="expanded-cover">♫</div>
+    <p class="eyebrow">NOW PLAYING</p><h2 id="expanded-title">Choose a song</h2><p class="muted" id="expanded-artist">Splatify</p>
+    <div class="expanded-progress"><div class="progress-row"><span id="expanded-current">0:00</span><input id="expanded-seek" type="range" min="0" max="1000" value="0"><span id="expanded-duration">0:00</span></div></div>
+    <div class="expanded-controls"><button class="control-button" id="expanded-previous">◀|</button><button class="play-button large-play" id="expanded-play">▶</button><button class="control-button" id="expanded-next">|▶</button></div>
+    <button class="control-button repeat-expanded" id="expanded-repeat">⟳ Repeat song</button>
+  </section>
+  <audio id="audio" preload="metadata"></audio>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
