@@ -9,7 +9,7 @@ const songArtist = s => s.artist || s.album_artist || "Unknown artist";
  // Resolve those against the API host, not the website host.
 const apiAssetUrl = value => {
   if (!value) return "";
-  try { return new URL(value, API_BASE.replace(/\\/+$/, "") + "/").href; }
+  try { return new URL(value, API_BASE + "/").href; }
   catch (_) { return ""; }
 };
 const songFile = s => s._localUrl || apiAssetUrl(s.url || s.stream_url || s.path) ||
