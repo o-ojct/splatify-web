@@ -1,0 +1,24 @@
+name: Check Splatify Web
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Check required site files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f app.js
+          test -f manifest.json
+          test -f sw.js
+          test -f CNAME
+          grep -q 'api.splatifymusic.com' app.js
+          grep -q 'splatifymusic.com' CNAME
