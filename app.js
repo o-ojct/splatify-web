@@ -5,8 +5,16 @@ let songs = [], currentIndex = -1, repeatOne = false, shuffle = false, playlists
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const songTitle = s => s.title || s.name || (s.file || s.filename || "Unknown song").replace(/\.[^.]+$/,"");
 const songArtist = s => s.artist || s.album_artist || "Unknown artist";
-const songFile = s => s._localUrl || s.url || s.stream_url || s.path || (s.file || s.filename ? API_BASE + "/music/" + encodeURIComponent(s.file || s.filename) : "");
-const coverUrl = s => s.artwork || s.cover || s.image || "";
+// The API returns relative paths such as /music/song.mp3 and /artwork/cover.jpg.
+ // Resolve those against the API host, not the website host.
+const apiAssetUrl = value => {
+  if (!value) return "";
+  try { return new URL(value, API_BASE.replace(/\\/+$/, "") + "/").href; }
+  catch (_) { return ""; }
+};
+const songFile = s => s._localUrl || apiAssetUrl(s.url || s.stream_url || s.path) ||
+  (s.file || s.filename ? apiAssetUrl("/music/" + encodeURIComponent(s.file || s.filename)) : "");
+const coverUrl = s => apiAssetUrl(s.artwork || s.cover || s.image || "");
 function showToast(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),2600)}
 function fmt(n){if(!Number.isFinite(n))return "0:00";return Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0")}
 function art(s, cls="cover"){const src=coverUrl(s);return '<div class="'+cls+'">'+(src?'<img src="'+esc(src)+'" alt="">':'♫')+'</div>'}
